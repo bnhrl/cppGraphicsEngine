@@ -20,6 +20,8 @@
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="color.frag.hlsl" />
+    <FxCompile Include="cubemap.frag.hlsl" />
+    <FxCompile Include="cubemap.vert.hlsl" />
     <FxCompile Include="gouraud.frag.hlsl" />
     <FxCompile Include="gouraud.vert.hlsl" />
     <FxCompile Include="multi.frag.hlsl" />
@@ -27,6 +29,8 @@
     <FxCompile Include="phong.vert.hlsl" />
     <FxCompile Include="phong_normal.frag.hlsl" />
     <FxCompile Include="position.vert.hlsl" />
+    <FxCompile Include="reflection.vert.hlsl" />
+    <FxCompile Include="refraction.vert.hlsl" />
     <FxCompile Include="unlit.frag.hlsl" />
     <FxCompile Include="unlit.vert.hlsl" />
   </ItemGroup>

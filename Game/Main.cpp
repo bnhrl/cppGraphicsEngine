@@ -1,46 +1,9 @@
 #include "Engine.h"
 #include "Core/File.h"
-#include "Renderer/VertexBuffer.h"
-#include "Renderer/IndexBuffer.h"
-#include "Renderer/Pipeline.h"
-#include "Renderer/Shader.h"
-#include "Renderer/Model.h"
-#include "Renderer/Texture.h"
-#include "Resources/ResourceManager.h"
-#include "Math/Transform.h"
 #include "Framework/Scene.h"
-#include "Renderer/Light.h"
-
-#define GLM_ENABLE_EXPERIMENTAL
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtx/euler_angles.hpp>
-#include <glm/gtx/transform.hpp>
-#include <Components/CameraComponent.h>
 
 using namespace nu;
 
-
-struct Color4
-{
-    float r, g, b, a;
-};
-
-struct Vertex
-{
-    Vector3 position;
-    Color4 color;
-};
-
-std::vector<Vertex> vertices =
-{
-    Vertex{{ -1.0f, -1.0f, 0.0f}, Color4(1, 0, 0, 1)}, // Bottom-Left
-    Vertex{{  1.0f, -1.0f, 0.0f}, Color4(0, 0, 1, 1)}, // Bottom-Right
-    Vertex{{  0.0f,  1.0f, 0.5f}, Color4(0, 1, 0, 1)}, // Top-Right
-    Vertex{{  -1.0f,  1.0f, 1.0f}, Color4(0, 1, 0, 1)}, // Top-Left
-};
-
-std::vector<uint32_t> indices = {0, 1, 2, 3, 0};
 
 int main()
 {

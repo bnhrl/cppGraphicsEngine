@@ -10,7 +10,7 @@
 #include <assimp/scene.h>
 #include <assimp/postprocess.h>
 
-#define DEFAULT_MATERIAL "materials/phong.material.json"
+#define DEFAULT_MATERIAL "materials/phong_normal.material.json"
 
 namespace nu
 {
@@ -49,8 +49,7 @@ namespace nu
 		for (const auto& mesh : m_meshes)
 		{
 			uint32_t slot = mesh.materialIndex;
-			const MaterialInstance& material = (slot < overrides.size() && overrides[slot]) ?
-				*overrides[slot] :
+			const MaterialInstance& material = (slot < overrides.size() && overrides[slot]) ? *overrides[slot] :
 				m_materials[slot];
 
 			renderer.SetMaterial(material);
@@ -142,7 +141,7 @@ namespace nu
 			const aiFace& face = mesh->mFaces[i];
 			for (unsigned int j = 0; j < face.mNumIndices; j++)
 			{
-				// todo: add the face index face.mIndices[j] to indices
+				// add the face index face.mIndices[j] to indices
 				indices.push_back(face.mIndices[j]);
 			}
 		}
@@ -220,6 +219,45 @@ namespace nu
 					}
 				}
 			}
+
+			// normal texture
+			if (source->GetTexture(aiTextureType_NORMAL_CAMERA, 0, &path) == AI_SUCCESS ||
+				source->GetTexture(aiTextureType_NORMALS, 0, &path) == AI_SUCCESS)
+			{
+				// embedded textures (glb, some fbx) use paths like "*0" and aren't loaded from disk yet
+				if (path.C_Str()[0] == '*')
+				{
+					std::cerr << "Embedded textures not supported yet: " << path.C_Str() << std::endl;
+				}
+				else
+				{
+					auto texture = Resources().Get<Texture>(std::string(directory + path.C_Str()), renderer);
+					if (!instance.SetTexture("normal_map", texture))
+					{
+						std::cerr << "Material has no normal_map slot for texture: " << path.C_Str() << std::endl;
+					}
+				}
+			}
+
+			// emissive texture
+			if (source->GetTexture(aiTextureType_EMISSIVE, 0, &path) == AI_SUCCESS ||
+				source->GetTexture(aiTextureType_EMISSION_COLOR, 0, &path) == AI_SUCCESS)
+			{
+				// embedded textures (glb, some fbx) use paths like "*0" and aren't loaded from disk yet
+				if (path.C_Str()[0] == '*')
+				{
+					std::cerr << "Embedded textures not supported yet: " << path.C_Str() << std::endl;
+				}
+				else
+				{
+					auto texture = Resources().Get<Texture>(std::string(directory + path.C_Str()), renderer);
+					if (!instance.SetTexture("emissive_map", texture))
+					{
+						std::cerr << "Material has no emissive_map slot for texture: " << path.C_Str() << std::endl;
+					}
+				}
+			}
+
 
 			// print what was loaded for this slot
 			aiString name;

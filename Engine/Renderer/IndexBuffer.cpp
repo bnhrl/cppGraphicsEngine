@@ -29,8 +29,8 @@ namespace nu
 
 		// fill out the index buffer settings
 		SDL_GPUBufferCreateInfo indexBufferCreateInfo{
-			.usage = SDL_GPU_BUFFERUSAGE_INDEX, // todo: this buffer holds index data (SDL_GPU_BUFFERUSAGE_...)
-			.size = indicesSize // todo: the total size in bytes of the indices
+			.usage = SDL_GPU_BUFFERUSAGE_INDEX, // this buffer holds index data (SDL_GPU_BUFFERUSAGE_...)
+			.size = indicesSize // the total size in bytes of the indices
 		};
 
 		// create the buffer with SDL_CreateGPUBuffer(device, &createInfo) and store it in m_gpuBuffer
@@ -47,8 +47,8 @@ namespace nu
 
 		// fill out the transfer buffer settings
 		SDL_GPUTransferBufferCreateInfo transferBufferCreateInfo{
-			.usage = SDL_GPU_TRANSFERBUFFERUSAGE_UPLOAD, // todo: this buffer uploads data from the cpu to the gpu (SDL_GPU_TRANSFERBUFFERUSAGE_...)
-			.size = indicesSize // todo: the total size in bytes of the indices
+			.usage = SDL_GPU_TRANSFERBUFFERUSAGE_UPLOAD, // this buffer uploads data from the cpu to the gpu (SDL_GPU_TRANSFERBUFFERUSAGE_...)
+			.size = indicesSize // the total size in bytes of the indices
 		};
 
 		// create the transfer buffer with SDL_CreateGPUTransferBuffer(device, &createInfo)
@@ -109,15 +109,15 @@ namespace nu
 
 		// where to copy from: the start of the transfer buffer
 		SDL_GPUTransferBufferLocation bufferLocation{
-			.transfer_buffer = transferBuffer, // todo: the transfer buffer
+			.transfer_buffer = transferBuffer, // the transfer buffer
 			.offset = 0
 		};
 
 		// where to copy to: the index buffer, starting at the beginning
 		SDL_GPUBufferRegion bufferRegion{
-			.buffer = m_gpuBuffer, // todo: the index buffer
+			.buffer = m_gpuBuffer, // the index buffer
 			.offset = 0,
-			.size = indicesSize // todo: the total size in bytes of the indices
+			.size = indicesSize // the total size in bytes of the indices
 		};
 
 		// record the copy with SDL_UploadToGPUBuffer(copyPass, &location, &region, false)

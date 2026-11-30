@@ -97,11 +97,11 @@ namespace nu
 		// fill out the shader settings 
 		// each field below needs a value, replace each {} using the comment beside it 
 		SDL_GPUShaderCreateInfo shaderInfo{
-		.code_size = bytes.size(), // todo: the number of bytes in the shader code 
-		.code = bytes.data(), // todo: pointer to the shader code (bytes.data()) 
-		.entrypoint = entrypoint, // todo: the entry function name 
-		.format = format, // todo: the shader format found above 
-		.stage = stage, // todo: the shader stage found above 
+		.code_size = bytes.size(), // the number of bytes in the shader code 
+		.code = bytes.data(), // pointer to the shader code (bytes.data()) 
+		.entrypoint = entrypoint, // the entry function name 
+		.format = format, // the shader format found above 
+		.stage = stage, // the shader stage found above 
 		.num_samplers = samplers,
 		.num_uniform_buffers = 4
 		};

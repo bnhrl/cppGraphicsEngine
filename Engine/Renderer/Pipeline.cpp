@@ -38,26 +38,18 @@ namespace nu
 			// these lists are built by AddVertexBuffer() and AddVertexAttribute() before Create() is called
 			// sdl needs a pointer to the first element (.data()) and a count (.size() cast to uint32_t)
 			.vertex_input_state = SDL_GPUVertexInputState{
-				.vertex_buffer_descriptions = m_vertexBufferDescriptions.data(), // todo: pointer to m_vertexBufferDescriptions
+				.vertex_buffer_descriptions = m_vertexBufferDescriptions.data(), // pointer to m_vertexBufferDescriptions
 				.num_vertex_buffers = (uint32_t)m_vertexBufferDescriptions.size(), // number of vertex buffer descriptions
 				.vertex_attributes = m_vertexAttributes.data(), // pointer to m_vertexAttributes
 				.num_vertex_attributes = (uint32_t)m_vertexAttributes.size() // number of vertex attributes
 			},
 
 			// how vertices are assembled into shapes, every 3 vertices form one triangle
-			.primitive_type = SDL_GPU_PRIMITIVETYPE_TRIANGLELIST, // SDL_GPU_PRIMITIVETYPE_...
+			.primitive_type = m_settings.primitiveType, // SDL_GPU_PRIMITIVETYPE_...
 			// controls how triangles are turned into pixels
-			.rasterizer_state = SDL_GPURasterizerState{
-				.fill_mode = SDL_GPU_FILLMODE_FILL, // fill the triangles solid (SDL_GPU_FILLMODE_...)
-				.cull_mode = SDL_GPU_CULLMODE_BACK, // skip drawing back-facing triangles (SDL_GPU_CULLMODE_...)
-				.front_face = SDL_GPU_FRONTFACE_COUNTER_CLOCKWISE // front faces have counter clockwise winding (SDL_GPU_FRONTFACE_...)
-			},
+			.rasterizer_state = m_settings.rasterizer,
 
-			.depth_stencil_state = SDL_GPUDepthStencilState{
-				.compare_op = SDL_GPU_COMPAREOP_LESS, 
-				.enable_depth_test = true, 
-				.enable_depth_write = true 
-			},
+			.depth_stencil_state = m_settings.depthStencil,
 
 			// the render targets this pipeline draws into, uses the color target array from above
 			.target_info = SDL_GPUGraphicsPipelineTargetInfo{
@@ -100,10 +92,10 @@ namespace nu
 	{
 		// describe one attribute of a vertex (ex. position, color, uv)
 		SDL_GPUVertexAttribute attribute{
-			.location = location, // todo: matches layout(location = x) in the vertex shader
+			.location = location, // matches layout(location = x) in the vertex shader
 			.buffer_slot = 0, // all attributes read from the first vertex buffer
-			.format = format, // todo: the data type of the attribute (ex. SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3)
-			.offset = offset // todo: the byte offset of this attribute inside one vertex
+			.format = format, // the data type of the attribute (ex. SDL_GPU_VERTEXELEMENTFORMAT_FLOAT3)
+			.offset = offset // the byte offset of this attribute inside one vertex
 		};
 
 		// add the attribute to m_vertexAttributes
