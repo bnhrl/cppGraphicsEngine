@@ -1,9 +1,12 @@
 #include "Engine.h"
 #include "Core/File.h"
 #include "Framework/Scene.h"
+#include "Resources/ResourceManager.h"
+#include "Renderer/Texture.h"
 
 using namespace nu;
 
+#define RTT
 
 int main()
 {
@@ -12,13 +15,33 @@ int main()
     // INITIALIZATION
     Engine::Instance().Initialize();
 
-    Scene scene;
-    scene.Load("scenes/scene.json");
-
     // ENGINE PARTS
     auto& engineTime = Engine::Instance().GetTime();
     auto& renderer = Engine::Instance().GetRenderer();
     auto& editor = Engine::Instance().GetEditor();
+
+    auto colorTexture = std::make_shared<Texture>();
+    colorTexture->Create(
+        512,
+        512,
+        SDL_GPU_TEXTUREFORMAT_B8G8R8A8_UNORM,
+        SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
+        renderer
+    );
+    Resources().AddResource("render_texture", colorTexture);
+
+    auto depthTexture = std::make_shared<Texture>();
+    depthTexture->Create(
+        512,
+        512,
+        SDL_GPU_TEXTUREFORMAT_D32_FLOAT,
+        SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET,
+        renderer
+    );
+    Resources().AddResource("depth_texture", depthTexture);
+
+    Scene scene;
+    scene.Load("scenes/scene.json");
 
     // MAIN LOOP
     bool quit = false;
@@ -49,13 +72,43 @@ int main()
         editor.Update(scene);
 
         // RENDER
-        renderer.BeginFrame();
+#ifndef RTT
+        if (renderer.BeginFrame())
+        {
+            renderer.BeginRenderPass();
 
-        scene.Draw(renderer);
+            scene.Draw(renderer);
 
-        renderer.EndRenderPass();
-        editor.Draw(renderer);
-        renderer.EndFrame();
+            renderer.EndRenderPass();
+            editor.Draw(renderer);
+            renderer.EndFrame();
+        }
+#else
+        if (renderer.BeginFrame())
+        {
+
+            // render to texture
+            scene.GetActorByName("Spot")->SetActive(false);
+            scene.GetActorByName("TextureCamera")->SetActive(true);
+            scene.GetActorByName("Camera")->SetActive(false);
+            
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            // render to screen
+            scene.GetActorByName("Spot")->SetActive(true);
+            scene.GetActorByName("TextureCamera")->SetActive(false);
+            scene.GetActorByName("Camera")->SetActive(true);
+
+            renderer.BeginRenderPass();
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            editor.Draw(renderer);
+            renderer.EndFrame();
+        }
+#endif
     }
 
     // SHUTDOWN

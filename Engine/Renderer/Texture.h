@@ -10,6 +10,8 @@
 
 namespace nu
 {
+	class Renderer;
+
 	class Texture : public Resource
 	{
 	public:
@@ -23,6 +25,7 @@ namespace nu
 		~Texture();
 
 		bool Load(const std::string& filename, const class Renderer& renderer);
+		bool Create(uint32_t width, uint32_t height, SDL_GPUTextureFormat format, SDL_GPUTextureUsageFlags usage, const Renderer& renderer);
 
 		bool Load2D(const std::string& filename, const class Renderer& renderer);
 		bool LoadCubeMap(const std::string& filename, const Renderer& renderer);

@@ -38,9 +38,10 @@ namespace nu
 	{
 		FrameUniform frameUniform{};
 
-		auto camera = GetActorByName("Camera");
-		if (camera)
+		auto cameras = GetActorsByTag<Actor>("Camera");
+		for (auto camera : cameras)
 		{
+			if (!camera->IsActive()) continue;
 			auto cameraComponent = camera->GetComponent<CameraComponent>();
 			if (cameraComponent)
 			{

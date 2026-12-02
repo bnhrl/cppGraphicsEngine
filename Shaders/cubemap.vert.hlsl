@@ -8,23 +8,21 @@ cbuffer Matrices : register(FRAME_SLOT, VERTEX_UNIFORM_SPACE)
 
 struct Input
 {
-    float3 Position : TEXCOORD0;
+    float3 position : TEXCOORD0;
 };
 
 struct Output
 {
-    float3 TexCoord : TEXCOORD0;
-    float4 Position : SV_Position;
+    float3 texcoord : TEXCOORD0;
+    float4 position : SV_Position;
 };
 
 Output main(Input input)
 {
     Output output;
-    
-    output.TexCoord = input.Position;
-    float3 dir = mul((float3x3) View, input.Position);
+    output.texcoord = input.position;
+    float3 dir = mul((float3x3) View, input.position);
     float4 pos = mul(Projection, float4(dir, 1.0));
-    output.Position = pos.xyww;
-    
+    output.position = pos.xyww;
     return output;
 }
