@@ -130,8 +130,20 @@
       "components": [
         {
           "type": "ModelComponent",
-          "model": "models/cube.obj",
+          "model": "models/quad.obj",
           "materials": [ "materials/rtt.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "PostProcess",
+      "type": "Actor",
+      "active": false,
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/quad.obj",
+          "materials": [ "materials/postprocess.instance.json" ]
         }
       ]
     },

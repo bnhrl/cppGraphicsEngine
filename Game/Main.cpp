@@ -6,7 +6,8 @@
 
 using namespace nu;
 
-#define RTT
+//#define RTT
+#define POST_PROCESS
 
 int main()
 {
@@ -72,21 +73,9 @@ int main()
         editor.Update(scene);
 
         // RENDER
-#ifndef RTT
         if (renderer.BeginFrame())
         {
-            renderer.BeginRenderPass();
-
-            scene.Draw(renderer);
-
-            renderer.EndRenderPass();
-            editor.Draw(renderer);
-            renderer.EndFrame();
-        }
-#else
-        if (renderer.BeginFrame())
-        {
-
+#ifdef RTT
             // render to texture
             scene.GetActorByName("Spot")->SetActive(false);
             scene.GetActorByName("TextureCamera")->SetActive(true);
@@ -107,8 +96,29 @@ int main()
 
             editor.Draw(renderer);
             renderer.EndFrame();
-        }
+#elif defined(POST_PROCESS)
+            // render to texture
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            // render to screen
+            renderer.BeginRenderPass();
+            scene.GetActorByName("PostProcess")->Draw(renderer);
+            renderer.EndRenderPass();
+
+            editor.Draw(renderer);
+            renderer.EndFrame();
+#else
+            renderer.BeginRenderPass();
+
+            scene.Draw(renderer);
+
+            renderer.EndRenderPass();
+            editor.Draw(renderer);
+            renderer.EndFrame();
 #endif
+        }
     }
 
     // SHUTDOWN

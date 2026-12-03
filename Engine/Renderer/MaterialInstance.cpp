@@ -57,6 +57,7 @@ namespace nu
 		JSON_READ_NAME(document, "normal_strength", m_data.normalStrength);
 		JSON_READ_NAME(document, "tiling", m_data.tiling);
 		JSON_READ_NAME(document, "offset", m_data.offset);
+		JSON_READ_NAME(document, "params", m_data.params);
 
 		// textures by slot name: "textures": { "base_map": "textures/brick.png" }
 		if (JSON_HAS_NAME(document, "textures"))
@@ -133,6 +134,7 @@ namespace nu
 		ImGui::DragFloat2("Tiling", glm::value_ptr(m_data.tiling));
 		ImGui::DragFloat2("Offset", glm::value_ptr(m_data.offset));
 		ImGui::SliderFloat("IOR", &m_data.params[0], 1, 3);
+		ImGui::DragFloat("param[1]", &m_data.params[1], 0.1f);
 		ImGui::SeparatorText("Textures");
 		for (auto& texture : m_textures)
 		{
